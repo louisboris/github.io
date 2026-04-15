@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maîtrisez l'Automatisation Comptable avec Excel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --orange: #e07a2f;
+    --orange-light: #f4a261;
+    --cream: #faf7f2;
+    --warm-white: #fffef9;
+    --text-dark: #1c1c1c;
+    --text-mid: #4a4a4a;
+    --text-light: #7a7a7a;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #34a853, #2d6a4f);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.map-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #3bd16f, #40916c);
+}
+
+.map-btn svg {
+  flex-shrink: 0;
+}
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(26,58,42,0.97);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--green-pale);
+    letter-spacing: 0.04em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(216,243,220,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-pale); }
+  .nav-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 60px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(224,122,47,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(82,183,136,0.15);
+    border: 1px solid rgba(82,183,136,0.3);
+    color: var(--green-light);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 3.5vw, 3.6rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 44px;
+    max-width: 420px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .meta-chip .icon { font-size: 1.1rem; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .hero-right {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 360px;
+    backdrop-filter: blur(10px);
+  }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--green-pale);
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .hero-card-num {
+    width: 30px; height: 30px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .hero-card-text {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+  .hero-card-text strong {
+    display: block;
+    color: rgba(255,255,255,0.95);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .hero-price {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero-price-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .hero-price-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--orange-light);
+  }
+
+  /* ── SECTION GENERIC ── */
+  section { padding: 100px 80px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    max-width: 640px;
+    margin-bottom: 60px;
+    line-height: 1.8;
+  }
+
+  /* ── FORMATEUR ── */
+  #formateur {
+    background: var(--warm-white);
+  }
+  .formateur-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .formateur-portrait {
+    position: relative;
+  }
+  .portrait-frame {
+    width: 280px;
+    height: 320px;
+    background: var(--green-pale);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .portrait-frame::before {
+    content: 'BD';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--green-mid);
+    opacity: 0.3;
+  }
+  .portrait-accent {
+    position: absolute;
+    bottom: -16px; right: -16px;
+    width: 80px; height: 80px;
+    background: var(--orange);
+    border-radius: 12px;
+    z-index: -1;
+  }
+  .formateur-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .formateur-title {
+    color: var(--green-mid);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .formateur-bio {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    line-height: 1.8;
+  }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .cert-item {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cert-item:hover { border-color: var(--green-light); transform: translateY(-2px); }
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: var(--green-pale);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .cert-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  /* ── OBJECTIFS ── */
+  #objectifs {
+    background: var(--green-dark);
+    color: white;
+  }
+  #objectifs .section-title { color: white; }
+  #objectifs .section-lead { color: rgba(255,255,255,0.6); }
+  #objectifs .section-eyebrow { color: var(--green-light); }
+  .objectifs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .objectif-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 32px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .objectif-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(82,183,136,0.3);
+  }
+  .objectif-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+  .objectif-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .objectif-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── PROGRAMME ── */
+  #programme {
+    background: var(--cream);
+  }
+  .programme-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .module-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    align-items: stretch;
+    position: relative;
+  }
+  .module-row:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 59px;
+    top: 56px;
+    bottom: -24px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--green-light), transparent);
+    z-index: 0;
+  }
+  .module-num-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .module-bubble {
+    width: 48px; height: 48px;
+    background: var(--green-mid);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 6px var(--cream);
+  }
+  .module-row:nth-child(even) .module-bubble {
+    background: var(--orange);
+  }
+  .module-content {
+    background: white;
+    border: 1px solid #ebebeb;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    margin-left: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .module-content:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    border-color: var(--green-light);
+  }
+  .module-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 8px;
+  }
+  .module-row:nth-child(even) .module-tag { color: var(--orange); }
+  .module-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .module-desc {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+  .module-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topic-pill {
+    background: var(--green-pale);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+  .module-row:nth-child(even) .topic-pill {
+    background: #fde8d4;
+    color: #8b3a10;
+  }
+
+  /* ── ACQUIS ── */
+  #acquis {
+    background: linear-gradient(135deg, #f0faf4 0%, var(--cream) 100%);
+  }
+  .acquis-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .acquis-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid #e8f0eb;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .acquis-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .acquis-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--green-mid);
+  }
+  .acquis-card:nth-child(2)::before, .acquis-card:nth-child(5)::before { background: var(--orange); }
+  .acquis-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--green-pale);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .acquis-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .acquis-card p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+  }
+  #contact .section-title { color: white; }
+  #contact .section-eyebrow { color: var(--green-light); }
+  .contact-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 48px 64px;
+    margin-top: 20px;
+  }
+  .contact-info {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .contact-item .ci-icon {
+    width: 48px; height: 48px;
+    background: rgba(82,183,136,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+  .contact-item .ci-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+  }
+  .contact-item .ci-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+  }
+  .systi-badge {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--green-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f1f18;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 80px 24px 60px; }
+    .hero-right { display: none; }
+    .hero-left { padding: 40px 0 0; }
+    section { padding: 70px 24px; }
+    .formateur-grid { grid-template-columns: 1fr; gap: 40px; }
+    .objectifs-grid { grid-template-columns: 1fr; }
+    .acquis-grid { grid-template-columns: 1fr 1fr; }
+    .contact-info { flex-direction: column; gap: 20px; }
+    .contact-box { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Excel pour Comptables</div>
+  <ul class="nav-links">
+    <li><a href="#formateur">Formateur</a></li>
+    <li><a href="#objectifs">Objectifs</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#acquis">Acquis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-badge">20 000 F CFA</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Formation en présentiel · SYSTI</div>
+    <h1>Maîtrisez<br><em>l'automatisation</em><br>comptable avec Excel</h1>
+    <p class="hero-subtitle">Formulez votre succès — optimisation, automatisation et contrôle de vos données financières en un peu plus de 4 heures de fomation intensive.</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><span class="icon">📅</span> 18 Avril</div>
+      <div class="meta-chip"><span class="icon">⏰</span> 8h30 – 13h30</div>
+      <div class="meta-chip"><span class="icon">⏱</span> Pause déjeuner incluse</div>
+      <div class="meta-chip"><span class="icon">🌐</span> En ligne</div>
+    </div>
+    <a href="#programme" class="hero-cta">Voir le programme →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">Ce que vous allez maîtriser</div>
+      <div class="hero-card-item">
+        <div class="hero-card-num">1</div>
+        <div class="hero-card-text"><strong>Rappels essentiels</strong>Références, mise en forme conditionnelle</div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-num">2</div>
+        <div class="hero-card-text"><strong>Fonctions de calcul</strong>SOMME.SI, NB.SI, SOMME.SI.ENS</div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-num">3</div>
+        <div class="hero-card-text"><strong>Recherche & rapprochement</strong>RECHERCHEV, RECHERCHEX, FILTRE</div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-num">4</div>
+        <div class="hero-card-text"><strong>Fonctions logiques</strong>SI, SI.ERREUR, ET / OU</div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-num">5</div>
+        <div class="hero-card-text"><strong>Analyse de données</strong>Filtres, TCD, visualisations</div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-num">6</div>
+        <div class="hero-card-text"><strong>Astuces pratiques</strong>Tableaux structurés, volets, doublons</div>
+      </div>
+      <div class="hero-price">
+        <span class="hero-price-label">Participation</span>
+        <span class="hero-price-value">20 000 F CFA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATEUR -->
+<section id="formateur">
+  <div class="section-inner">
+    <div class="formateur-grid">
+      <div class="formateur-portrait fade-in">
+        <div class="portrait-frame"></div>
+        <div class="portrait-accent"></div>
+      </div>
+      <div class="fade-in">
+        <div class="section-eyebrow">Votre formateur</div>
+        <div class="formateur-name">Boris DONDASSE</div>
+        <div class="formateur-title">Ingénieur en Réseaux Informatiques et Télécommunications</div>
+        <div class="formateur-title">Certifié Expert en Ingénierie des prompts</div>
+        <p class="formateur-bio">
+          Expert reconnu par Microsoft, Boris DONDASSE accompagne les professionnels francophones dans la maîtrise avancée d'Excel. Sa triple certification Microsoft vous garantit une formation de niveau international, ancrée dans des cas pratiques comptables concrets.
+        </p>
+        <div class="cert-grid">
+          <div class="cert-item">
+            <div class="cert-icon">🏆</div>
+            <div class="cert-text">Certifié Excel Expert Microsoft 365 Apps</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">⭐</div>
+            <div class="cert-text">Microsoft Office Specialist Expert</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div class="cert-text">Formateur Certifié Microsoft (MCT)</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">📧</div>
+            <div class="cert-text">boris.dondasse@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIFS -->
+<section id="objectifs">
+  <div class="section-inner">
+    <div class="section-eyebrow">Objectifs pédagogiques</div>
+    <h2 class="section-title">Ce que vous saurez faire<br>à l'issue de la formation</h2>
+    <p class="section-lead">Une formation orientée résultats immédiats : chaque objectif se traduit par un gain concret dans votre quotidien comptable.</p>
+    <div class="objectifs-grid fade-in">
+      <div class="objectif-card">
+        <div class="objectif-icon">⚡</div>
+        <h3>Gagner du temps</h3>
+        <p>Automatiser les calculs répétitifs et libérer du temps pour des analyses plus stratégiques à valeur ajoutée.</p>
+      </div>
+      <div class="objectif-card">
+        <div class="objectif-icon">🛡️</div>
+        <h3>Réduire les erreurs</h3>
+        <p>Éliminer les manipulations manuelles sources d'erreurs grâce à des formules fiables et des validations de données.</p>
+      </div>
+      <div class="objectif-card">
+        <div class="objectif-icon">🔄</div>
+        <h3>Automatiser les contrôles</h3>
+        <p>Mettre en place des vérifications automatiques pour garantir l'intégrité de vos données comptables en continu.</p>
+      </div>
+      <div class="objectif-card">
+        <div class="objectif-icon">📊</div>
+        <h3>Analyser rapidement</h3>
+        <p>Explorer et visualiser vos données financières avec des outils puissants : tableaux croisés dynamiques et filtres avancés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section id="programme">
+  <div class="section-inner">
+    <div class="section-eyebrow">Programme de la formation</div>
+    <h2 class="section-title">6 modules pour une maîtrise<br>complète d'Excel comptable</h2>
+    <p class="section-lead">Une progression structurée sur 5 heures pour maîtriser l'essentiel d'Excel appliqué à la comptabilité.</p>
+
+    <div class="programme-timeline">
+
+      <div class="module-row fade-in">
+        <div class="module-num-col">
+          <div class="module-bubble">1</div>
+        </div>
+        <div class="module-content">
+          <div class="module-tag">Module 1 · Fondamentaux</div>
+          <h3>Rappels essentiels</h3>
+          <p class="module-desc">Les bases pour organiser efficacement vos fichiers comptables et éviter les erreurs de structure.</p>
+          <div class="module-topics">
+            <span class="topic-pill">Structure de fichiers</span>
+            <span class="topic-pill">$A$1 vs A1</span>
+            <span class="topic-pill">Mise en forme conditionnelle</span>
+            <span class="topic-pill">Validation de données</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-row fade-in">
+        <div class="module-num-col">
+          <div class="module-bubble">2</div>
+        </div>
+        <div class="module-content">
+          <div class="module-tag">Module 2 · Calculs</div>
+          <h3>Fonctions de calcul</h3>
+          <p class="module-desc">Maîtriser les formules de synthèse statistique et conditionnelle pour vos tableaux de bord financiers.</p>
+          <div class="module-topics">
+            <span class="topic-pill">SOMME</span>
+            <span class="topic-pill">MOYENNE</span>
+            <span class="topic-pill">NB</span>
+            <span class="topic-pill">NB.SI</span>
+            <span class="topic-pill">SOMME.SI</span>
+            <span class="topic-pill">SOMME.SI.ENS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-row fade-in">
+        <div class="module-num-col">
+          <div class="module-bubble">3</div>
+        </div>
+        <div class="module-content">
+          <div class="module-tag">Module 3 · Recherche</div>
+          <h3>Recherche & rapprochement</h3>
+          <p class="module-desc">Connecter vos données avec les fonctions de recherche avancées — indispensable pour rapprocher le plan comptable avec vos écritures analytiques.</p>
+          <div class="module-topics">
+            <span class="topic-pill">RECHERCHEV</span>
+            <span class="topic-pill">RECHERCHEX (Excel 365)</span>
+            <span class="topic-pill">FILTRE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-row fade-in">
+        <div class="module-num-col">
+          <div class="module-bubble">4</div>
+        </div>
+        <div class="module-content">
+          <div class="module-tag">Module 4 · Logique</div>
+          <h3>Fonctions logiques</h3>
+          <p class="module-desc">Créer des tests conditionnels pour automatiser vos contrôles et personnaliser vos calculs selon les situations.</p>
+          <div class="module-topics">
+            <span class="topic-pill">SI</span>
+            <span class="topic-pill">SI.ERREUR</span>
+            <span class="topic-pill">ET</span>
+            <span class="topic-pill">OU</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-row fade-in">
+        <div class="module-num-col">
+          <div class="module-bubble">5</div>
+        </div>
+        <div class="module-content">
+          <div class="module-tag">Module 5 · Analyse</div>
+          <h3>Analyse de données</h3>
+          <p class="module-desc">Explorer et synthétiser vos informations avec les outils d'analyse les plus puissants d'Excel.</p>
+          <div class="module-topics">
+            <span class="topic-pill">Filtres automatiques</span>
+            <span class="topic-pill">Tri avancé</span>
+            <span class="topic-pill">Tableaux croisés dynamiques</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-row fade-in">
+        <div class="module-num-col">
+          <div class="module-bubble">6</div>
+        </div>
+        <div class="module-content">
+          <div class="module-tag">Module 6 · Astuces</div>
+          <h3>Astuces pratiques</h3>
+          <p class="module-desc">Les gestes experts pour fluidifier votre quotidien Excel et sécuriser vos fichiers comptables.</p>
+          <div class="module-topics">
+            <span class="topic-pill">Figer volets</span>
+            <span class="topic-pill">Supprimer doublons</span>
+            <span class="topic-pill">Texte en colonnes</span>
+            <span class="topic-pill">Tableaux structurés</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACQUIS -->
+<section id="acquis">
+  <div class="section-inner">
+    <div class="section-eyebrow">Vos acquis</div>
+    <h2 class="section-title">Ce que vous emportez<br>après la formation</h2>
+    <p class="section-lead">Six compétences directement applicables sur vos fichiers comptables actuels.</p>
+    <div class="acquis-grid">
+      <div class="acquis-card fade-in">
+        <div class="acquis-num">01</div>
+        <h3>Organiser efficacement</h3>
+        <p>Structurer vos fichiers avec références absolues et mise en forme conditionnelle maîtrisée.</p>
+      </div>
+      <div class="acquis-card fade-in">
+        <div class="acquis-num">02</div>
+        <h3>Calculer automatiquement</h3>
+        <p>Maîtriser SOMME.SI, NB.SI et toutes les formules conditionnelles pour vos synthèses.</p>
+      </div>
+      <div class="acquis-card fade-in">
+        <div class="acquis-num">03</div>
+        <h3>Rapprocher vos données</h3>
+        <p>Connecter des tables différentes avec RECHERCHEV et INDEX+EQUIV pour vos rapprochements.</p>
+      </div>
+      <div class="acquis-card fade-in">
+        <div class="acquis-num">04</div>
+        <h3>Tester et contrôler</h3>
+        <p>Implémenter SI, SI.ERREUR et la logique conditionnelle pour vos contrôles automatiques.</p>
+      </div>
+      <div class="acquis-card fade-in">
+        <div class="acquis-num">05</div>
+        <h3>Analyser en profondeur</h3>
+        <p>Explorer vos données avec filtres, tableaux croisés dynamiques et visualisations.</p>
+      </div>
+      <div class="acquis-card fade-in">
+        <div class="acquis-num">06</div>
+        <h3>Optimiser votre flux</h3>
+        <p>Appliquer les astuces pratiques et techniques de protection pour sécuriser vos fichiers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-eyebrow">Inscription & Contact</div>
+    <h2 class="section-title">Rejoignez la formation</h2>
+    <p class="section-lead" style="margin:0 auto 40px;color:rgba(255,255,255,0.55)">
+      Places limitées. Inscrivez-vous dès maintenant pour assurer votre participation.
+    </p>
+    <div class="contact-box fade-in">
+      <div class="systi-badge">SYSTI — Réseaux, Formation, Intégration de solutions</div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <span class="ci-label">Téléphone / WhatsApp</span>
+          <span class="ci-value">+226 72 00 00 08</span>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🌐</div>
+          <span class="ci-label">Lieu</span>
+          <span class="ci-value">Ouagadougou, Wayalguin</span>
+        </div>        
+        <div class="contact-item">
+          <div class="ci-icon">🌐</div>
+          <span class="ci-label">Localisation</span>
+          <a href="https://maps.app.goo.gl/Md4veJC82szY4TjS9?g_st=awb" target="_blank" class="map-btn">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 
+    0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+  </svg>
+
+  Voir l’itinéraire
+</a>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💳</div>
+          <span class="ci-label">Participation</span>
+          <span class="ci-value" style="color:var(--orange-light)">20 000 F CFA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 SYSTI — Boris DONDASSE · Formation Excel pour Comptables · Tous droits réservés
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
